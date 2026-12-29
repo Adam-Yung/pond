@@ -1,0 +1,23 @@
+{
+  "name": "Pond",
+  "short_name": "Pond",
+  "description": "Touch and keyboard browser start page with search, macros, AI, and weather.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#ffcedc",
+  "theme_color": "#ffcedc",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
