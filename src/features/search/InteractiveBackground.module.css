@@ -1,0 +1,93 @@
+@keyframes bg-animation {
+  from { transform: translate(0%, 0%); }
+  to   { transform: translate(10%, 10%); }
+}
+.viewport {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+/* Oversized pseudo-element carries the background and pans via transform.
+   transform is compositor-accelerated on all browsers / platforms;
+   background-position is not (it triggers a repaint every frame). */
+.viewport::before {
+  content: '';
+  position: absolute;
+  inset: -15%;
+  background: var(--secondary);
+  background-size: 100% 100%;
+  will-change: transform;
+  animation: bg-animation 8s infinite alternate ease-in-out;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.container {
+  min-width: var(--diagonal); 
+  min-height: var(--diagonal);
+  transform: rotate(var(--rotation-angle));
+  position: relative;
+  z-index: 1;
+}
+
+.marquee {
+  opacity: var(--text-opacity);
+  color: var(--text-color);
+  font-size: var(--text-size);
+  font-weight: bold;
+  text-transform: uppercase;
+  overflow: hidden;
+  width: 100%;
+}
+
+@keyframes marquee-scroll {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-scroll var(--marquee-duration, 30s) linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+  /* Also stop the background pan under reduced-motion. Pausing (not
+     removing) keeps the pseudo-element at its first keyframe without a
+     layout jump. */
+  .viewport::before { animation: none; }
+}
+
+/* When the QuickLook view is not the active element it stays mounted but
+   hidden. Pause both infinite animations so the compositor stops animating
+   an off-screen layer (idle GPU/CPU savings). visibility:hidden alone does
+   NOT pause CSS animations. */
+.paused::before,
+.paused .marquee-track {
+  animation-play-state: paused;
+}
+
+.row {
+  height: var(--diagonal);
+  width: min-content;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: space-evenly;
+}
+.row > * {
+  white-space: nowrap;
+  margin-right: 1ch;
+}
+.row > *:nth-child(odd) {
+  margin-left: -50%;
+}

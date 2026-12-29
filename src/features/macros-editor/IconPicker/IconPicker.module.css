@@ -1,0 +1,113 @@
+.svg-wrap {
+  display: flex;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+.svg-wrap svg {
+  width: 100%;
+  height: 100%;
+}
+
+.placeholder {
+  display: flex;
+  width: 20px;
+  height: 20px;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.35;
+  font-size: 1.1em;
+  flex-shrink: 0;
+}
+
+.trigger-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 120px;
+  opacity: 0.8;
+}
+.trigger-name em {
+  font-style: normal;
+  opacity: 0.5;
+}
+
+/* ── Popover ────────────────────────────────────────────────────────────── */
+.popover {
+  width: 300px;
+  max-height: min(340px, calc(100dvh - 16px));
+}
+
+.search {
+  width: 100%;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid color-mix(in srgb, currentColor 8%, transparent);
+  background: color-mix(in srgb, currentColor 7%, transparent);
+  color: inherit;
+  font-size: 0.9em;
+  outline: none;
+  box-sizing: border-box;
+}
+.search:focus {
+  border-color: var(--accent, var(--primary, #4a86ff));
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+  gap: 4px;
+  overflow-y: auto;
+  flex: 1;
+  padding-right: 2px;
+}
+
+.swatch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: rgba(128, 128, 128, 0.08);
+  cursor: pointer;
+  padding: 6px;
+  color: inherit;
+  transition: background 0.1s, border-color 0.1s;
+}
+@media (hover: hover) {
+  .swatch:hover {
+    background: rgba(128, 128, 128, 0.2);
+  }
+}
+.swatch.selected {
+  border-color: rgba(128, 128, 128, 0.6);
+  background: rgba(128, 128, 128, 0.25);
+}
+.swatch span { display: flex; width: 100%; }
+.swatch svg {
+  width: 100%;
+  height: 100%;
+}
+
+.no-results {
+  grid-column: 1 / -1;
+  padding: 16px 0;
+  text-align: center;
+  opacity: 0.75;
+  font-size: 0.85em;
+}
+
+/* ── Hint ──────────────────────────────────────────────────────────────── */
+.hint {
+  font-size: 0.75em;
+  opacity: 0.75;
+  padding: 4px 2px 0;
+  border-top: 1px solid rgba(128, 128, 128, 0.15);
+}
+.hint code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.9em;
+  opacity: 0.8;
+}

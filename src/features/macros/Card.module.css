@@ -1,0 +1,86 @@
+/* A site is a sewn badge on the cloth: no card behind it, only the felt, its stitch ring and its name. */
+.card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6%;
+  font: inherit;
+  color: var(--primary);
+  cursor: pointer;
+  transition: transform .2s var(--ease-pop, ease-out);
+}
+.card[data-focused], .card:focus-visible {
+  transform: scale(1.07);
+  outline: none;
+}
+@media (hover: hover) {
+  .card:hover {
+    transform: scale(1.07);
+  }
+}
+.card:active {
+  transform: scale(0.96);
+  transition-duration: .08s;
+}
+.plate {
+  position: relative;
+  width: 70%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: var(--felt-mixed);
+  background-image: var(--weave);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 3px 4px 0 rgba(0, 0, 0, 0.3);
+}
+.plate::after {
+  content: '';
+  position: absolute;
+  inset: 7%;
+  border: 2px dashed var(--thread);
+  border-radius: 50%;
+}
+.card[data-focused] .plate, .card:focus-visible .plate {
+  box-shadow: 0 0 0 3px var(--accent), 3px 4px 0 3px rgba(0, 0, 0, 0.3);
+}
+.logo {
+  width: 50%;
+  height: 50%;
+  color: var(--thread);
+}
+.logo svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.name {
+  max-width: 96%;
+  font-family: var(--font-display);
+  font-size: clamp(0.6rem, 1.6vmin, 0.9rem);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.name mark {
+  background: none;
+  color: var(--accent);
+}
+.key {
+  position: absolute;
+  top: -4%;
+  left: 92%;
+  font-family: var(--font-display);
+  font-size: clamp(0.7rem, 1.9vmin, 1rem);
+  line-height: 1.2;
+  color: var(--primary);
+}

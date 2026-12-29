@@ -1,0 +1,90 @@
+.row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.18em;
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  padding: 0;
+  font-size: inherit;
+  line-height: 1;
+  transition: opacity 0.15s;
+  opacity: 0.92;
+}
+@media (hover: hover) {
+  .row:hover { opacity: 1; }
+}
+
+/* When weather data hasn't loaded yet — just the clock */
+.row-plain {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+}
+
+.sep {
+  opacity: 0.25;
+  font-size: 0.38em;
+  margin: 0 0.4em;
+  line-height: 1;
+  font-weight: 300;
+}
+
+/* Temperature: secondary to clock, high legibility */
+.temp {
+  font-size: 0.46em;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  opacity: 0.82;
+}
+
+/* SVG icon — visually matched to temperature text height */
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.46em;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.icon svg {
+  width: 1em;
+  height: 1em;
+  display: block;
+}
+
+.compact {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  cursor: pointer;
+  background: transparent;
+  color: inherit;
+  padding: 1px 8px 1px 4px;
+  border: none;
+  border-radius: 9px;
+  font: 500 14px/1 var(--font), sans-serif;
+  transition: background 180ms ease;
+}
+
+.compact .icon { order: -1; }
+.compact .icon svg { height: 100%; width: 100%; }
+.compact .temp { font-weight: 600; font-size: inherit; opacity: 1; }
+.place {
+  font-size: 13px;
+  margin-inline-start: 5px;
+  max-width: 12ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (hover: hover) {
+  .compact:hover { background: color-mix(in srgb, currentColor 9%, transparent); }
+}
+@media (max-width: 760px) {
+  .place { display: none; }
+  .compact { font-size: 13px; gap: 0; padding-inline: 0 4px; }
+}

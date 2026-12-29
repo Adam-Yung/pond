@@ -1,0 +1,6 @@
+.time {
+  color: var(--time);
+  font-size: var(--font-size);
+  font-family: var(--font-display);
+  font-weight: 400;
+}

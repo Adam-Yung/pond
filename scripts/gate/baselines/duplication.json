@@ -1,0 +1,7 @@
+{
+ "clones": 3,
+ "duplicated_lines": 47,
+ "pairs": {
+  "src/features/cheatsheet/Cheatsheet.module.css|src/features/settings-panel/Settings.module.css": 3
+ }
+}

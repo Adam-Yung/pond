@@ -1,0 +1,113 @@
+/* The dock is separate from the floating bubble so dragging never starts a swipe. */
+.pond-dock {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: max(26px, calc(env(safe-area-inset-bottom) + 14px));
+  transform: translateX(-50%);
+  display: flex;
+  gap: 4px;
+  padding: 5px;
+  border: 2.5px solid var(--pond-ink);
+  border-radius: 36px;
+  background: #fffbef;
+  box-shadow: 0 4px #d5aec1, 0 6px var(--pond-ink), 0 12px #805c9724;
+}
+.pond-dock button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 clamp(10px, 4vw, 22px);
+  height: 46px;
+  border-radius: 25px;
+  font: 800 16px var(--font);
+}
+.pond-dock button:first-child { background: var(--pear); box-shadow: inset 0 -3px #a5cd76 }
+.pond-dock button:last-child { width: 46px; padding: 0; background: var(--soft) }
+.pond-dock svg { width: 21px; height: 21px; stroke-width: 2.2 }
+.pond-dock button:active { transform: scale(.94) }
+@media (max-height: 395px) and (orientation: landscape) {
+  .pond-dock { left: auto; right: max(16px, env(safe-area-inset-right)); transform: none; flex-direction: column; align-items: center }
+  .pond-dock button { padding: 0; width: 46px; font-size: 0; gap: 0 }
+}
+
+.app.is-touch[data-edition=halo] {
+  --visible-height: 100dvh;
+  --visible-top: 0px;
+  --perch-room: clamp(58px, calc(var(--visible-height) * .13), 90px);
+  position: fixed;
+  top: var(--visible-top);
+  height: var(--visible-height);
+  touch-action: pinch-zoom;
+}
+.is-touch .halo {
+  --panel-limit: calc(var(--visible-height) - 2 * var(--edge) - var(--perch-room));
+  --side: max(14px, env(safe-area-inset-left), env(safe-area-inset-right));
+  container-type: size;
+}
+.is-touch .halo [data-halo]:not([data-halo=orb]) {
+  --pane: min(640px, calc(100vw - 2 * var(--side)));
+  max-height: var(--panel-limit);
+}
+.is-touch .halo :is([data-halo=bar],[data-halo=search],[data-halo=ai]) {
+  top: calc(var(--edge) + var(--perch-room) + clamp(0px, 22cqh - 104px, 135px));
+  transform: translate3d(-50%,0,0);
+}
+.is-touch .halo :is([data-halo=bar],[data-halo=search],[data-halo=ai]) .halo-body {
+  top: 0;
+  transform: translate3d(-50%,0,0);
+}
+.is-touch .halo .command {
+  --result-height: min(510px, calc(var(--panel-limit) - clamp(0px, 22cqh - 104px, 135px) - 78px));
+  --bar-pad: 0px;
+}
+.is-touch .command-results > * { flex-shrink: 0 }
+.is-touch .command-results [role=listbox] { overflow: visible }
+.is-touch .command-results [role=option] > div { min-height: 50px; padding: 8px; font-size: max(16px, 1em) }
+.is-touch .command-results [role=option] > div::after { display: none }
+.is-touch .command-bar button, .is-touch .halo-tools button:not([aria-label*="weather"]),
+.is-touch .catalog header button, .is-touch .catalog-filter button { min-height: 44px; min-width: 44px }
+.is-touch .halo .catalog-window { overscroll-behavior: contain; touch-action: pan-y pinch-zoom }
+.is-touch .halo .catalog [data-grid] { --grid-h: clamp(calc(var(--grid-rows) * 68px), calc(var(--panel-limit) - 210px), calc(var(--grid-rows) * 118px)) }
+.is-touch .halo .catalog header { padding: 0 }
+.is-touch .halo .catalog-filter { position: sticky; top: 0; z-index: 3 }
+.app.is-touch[data-edition=halo] [data-keep-focus]:has(> [role=dialog]) {
+  box-sizing: border-box;
+  top: var(--visible-top);
+  height: var(--visible-height);
+  bottom: auto;
+}
+.app.is-touch[data-edition=halo] [role=dialog][aria-modal] { max-height: calc(var(--visible-height) - var(--perch-room) - 24px) }
+.app.is-touch [role=dialog] :is(input, textarea, select) { font-size: max(16px, 1em) }
+.app.is-touch[data-short] { --perch-room: 0px }
+.is-touch[data-short] > .pond-rider, .is-touch[data-short] [data-halo]:not([data-halo=orb]) .pond-mascot { visibility: hidden }
+@container (height < 480px) {
+  .is-touch .halo .catalog-window { grid-template-columns: minmax(0,1fr) auto; gap: 6px; padding: 8px }
+  .is-touch .catalog header { grid-area: 1 / 2; position: sticky; top: 0; background: #fffbef; z-index: 3 }
+  .is-touch .catalog header > :not(button) { display: none }
+  .is-touch .halo .catalog [data-grid] { grid-column: span 2; --grid-h: max(calc(var(--grid-rows) * 64px), calc(var(--panel-limit) - 140px)) }
+}
+
+/* Keep the active editor reachable above a landscape keyboard. */
+.app.is-touch[data-short] [role=dialog] > header { padding-block: 4px }
+.app.is-touch [role=dialog] :is(input,textarea) { scroll-margin: 10px }
+@media (max-width: 680px) {
+  .app.is-touch[data-short] [role=dialog] nav:has(+ [role=tabpanel]) [role=tablist] {
+    display: flex;
+    overflow-x: auto;
+    touch-action: manipulation;
+    padding: 3px;
+  }
+  .app.is-touch[data-short] [role=dialog] nav [role=tab] { flex: none; padding-inline: 10px }
+  .app.is-touch[data-short] [role=dialog]:has(:is(input,textarea):focus) nav [role=tablist] + div { display: none }
+}
+.app.is-touch .halo .command-actions button { min-height: 44px; font-size: 14px; padding-inline: 7px }
+.app.is-touch .halo .command-actions button svg { flex: none }
+.is-touch .halo .command-actions .dismiss-keyboard { min-width: 44px; justify-content: center }
+.is-touch .halo .command-actions .dismiss-keyboard svg { width: 22px; height: 22px }
+@media (max-width: 360px) {
+  .is-touch .halo .halo-tools { gap: 0 }
+  .is-touch .halo-tools:has([aria-label*="weather"]) { flex-wrap: wrap }
+  .is-touch .halo-tools > button:last-child:not([aria-label*="weather"]) { margin: 0 }
+}

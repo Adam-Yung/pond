@@ -1,0 +1,78 @@
+/* The chevron draws the outline. This is the felt inside it: held at no width while the chevron becomes a line, then stretched out
+   from the edge on the same spring as that line (searchMotion.js). Transitions, not a keyframe: leaving half-way must carry on from
+   the current width. Only scale and opacity animate. */
+.quicklook {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--reach);
+  opacity: 0;
+  scale: 0 1;
+  transform-origin: left center;
+  transition: opacity calc(var(--t) * 0.2), scale calc(var(--t) * 0.6) var(--ease-move);
+  z-index: 1;
+}
+.quicklook[data-active] {
+  opacity: 1;
+  scale: 1 1;
+  transition: scale calc(var(--t) * var(--bounce-beat)) ease-out calc(var(--t) * var(--line-beat));
+}
+@supports (animation-timing-function: linear(0, 1)) {
+  .quicklook[data-active] {
+    transition-timing-function: var(--spring);
+  }
+}
+/* The label would look squashed while the felt stretches, so it arrives after the widest swing. */
+.quicklook[data-active] .label {
+  animation: label-in calc(var(--t) * 0.8) ease-out calc(var(--t) * (var(--line-beat) + var(--bounce-beat) * 0.4)) both;
+}
+@keyframes label-in {
+  from { opacity: 0; }
+}
+.fill {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.fill > :first-child {
+  width: 100%;
+  height: 100%;
+}
+.fill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: var(--weave);
+  pointer-events: none;
+}
+.label {
+  z-index: 1;
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--reach) * 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.5em;
+  box-sizing: border-box;
+  color: var(--thread);
+  font-family: var(--font-display);
+  font-size: 4.4vmin;
+  font-weight: 400;
+  text-transform: uppercase;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .quicklook[data-active] .label {
+    animation: none;
+  }
+}
+
+/* On a phone in portrait the field moves to the top and the blob would sit under the suggestions: the field alone is clearer. */
+@media (orientation: portrait) and (max-width: 600px) {
+  .quicklook {
+    display: none;
+  }
+}

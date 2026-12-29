@@ -1,0 +1,15 @@
+/* ChevronTop: clock + weather row.
+   No glass container — the row should feel born from the bar itself,
+   not enclosed in a separate panel. The clip-path reveal in Chevron.jsx
+   makes the content appear to grow upward out of the bar line. */
+.top {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+}
+
+.centered {
+  justify-content: center;
+}

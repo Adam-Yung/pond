@@ -1,0 +1,153 @@
+
+:root {
+  --z-base: 1;
+  --z-content: 10;
+  --z-menu: 100;
+  --z-overlay: 150;
+  --z-modal: 200;
+  --z-toast: 1000;
+  --z-popover: 9000;
+  --z-top: 10000;
+
+  --font-display: 'Graduate', Rockwell, 'Roboto Slab', 'Courier New', serif;
+  /* Duck canvas: two crossing hairlines, static, no image to load. index.html repeats it for the first paint. */
+  --weave: repeating-linear-gradient(0deg, rgb(255 255 255 / 0.05) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgb(0 0 0 / 0.1) 0 1px, transparent 1px 3px);
+  /* Felt keeps a site's hue but is dyed down enough for cream thread to read on it. */
+  --felt-dye: #17212f;
+}
+
+/* The stitched hem around the page. */
+.app::after {
+  content: '';
+  position: fixed;
+  inset: 10px;
+  border: 2px dashed color-mix(in srgb, var(--accent) 65%, transparent);
+  border-radius: 10px;
+  pointer-events: none;
+}
+
+/* A badge or blob cut from a site's colour (--felt, set on the same element). */
+.felt {
+  --felt-mixed: color-mix(in oklab, var(--felt, #888) 68%, var(--felt-dye));
+}
+
+.app {
+  background-color: var(--background);
+  background-image: var(--weave);
+  color: var(--primary);
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  /* block the browser's native pull-to-refresh / overscroll glow so
+     a swipe-down (close macro menu) can't trigger a page reload. */
+  overscroll-behavior: none;
+  /* single source of truth for the chevron's half-size. Horizontal
+     measures in Chevron / QueryField derive from --chev so the chevron stays
+     proportional in both orientations. Landscape scales off height (vh);
+     portrait scales off width (vw) because vh >> vw there and vh-based
+     horizontal measures would overflow the screen. */
+  --chev: 50vh;
+}
+/* A custom property takes any value, so a second `--chev: 50dvh` line would win even where dvh is unsupported. */
+@supports (height: 1dvh) {
+  .app {
+    --chev: 50dvh;
+  }
+}
+@media (orientation: portrait) {
+  .app {
+    --chev: 40vw;
+  }
+}
+.app * {
+  user-select: none;
+}
+.app *::selection {
+  background: var(--accent);
+  color: var(--secondary);
+}
+.app *::-moz-selection {
+  background: var(--accent);
+  color: var(--secondary);
+}
+.app *::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+.app *::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 10px;
+}
+.app *::-webkit-scrollbar-thumb:hover {
+  filter: brightness(.5);
+}
+
+body, html, #root {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  /* pull-to-refresh is only suppressed when overscroll-behavior is
+     set on the element that actually owns the document scroll, so apply it to
+     the whole root chain. `none` stops the scroll chaining AND the refresh/
+     bounce; `-y: contain` is the explicit vertical belt-and-suspenders. */
+  overscroll-behavior: none;
+  overscroll-behavior-y: contain;
+}
+
+body {
+  position: relative;
+  font-family: var(--font), Arial, Helvetica, sans-serif;
+  color: var(--primary);
+}
+
+code {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 3px;
+  border-radius: 5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* scrollable panels (Settings, Cheatsheet, MacrosEditor, …) still
+   need real vertical scrolling, but their scroll must not chain up to the
+   document and trigger pull-to-refresh. `contain` keeps scroll local. */
+.app [data-keep-focus],
+.app [data-scrollable] {
+  overscroll-behavior: contain;
+}
+
+/* ── touch-action authority ───────────────────────────────────
+   Give our gesture engine (useGestures) sole authority over raw touch on the
+   root so the browser never pre-empts a swipe with its own scroll/zoom/nav.
+   touch-action: none also reinforces pull-to-refresh avoidance  and
+   double-tap zoom prevention . */
+.app {
+  touch-action: none;
+}
+/* Exceptions: genuinely scrollable content keeps vertical panning. */
+.app [data-keep-focus],
+.app [data-scrollable] {
+  touch-action: pan-y;
+}
+/* Interactive controls: instant taps, no 300ms delay, no double-tap zoom,
+   while still allowing scroll where the control sits inside a scroller. */
+.app button,
+.app .card,
+.app [role="button"],
+.app textarea,
+.app input,
+.app a[href],
+.app summary {
+  touch-action: manipulation;
+}

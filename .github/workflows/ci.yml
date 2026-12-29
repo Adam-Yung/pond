@@ -1,0 +1,48 @@
+name: CI
+
+on: [push, pull_request]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm test
+
+      - run: ./node_modules/.bin/eslint --max-warnings 0 --ext .js,.jsx,.mjs,.cjs src tools scripts test vite.config.js
+
+      - run: npm run build:static
+
+      - name: Test start page interactions
+        env:
+          E2E_CHROMIUM: /usr/bin/google-chrome
+        run: |
+          node scripts/e2e/run.mjs editions
+          node scripts/e2e/run.mjs "halo ›"
+          node scripts/e2e/run.mjs "pond ›"
+
+      - name: Build and check the portable Pond edition
+        env:
+          E2E_CHROMIUM: /usr/bin/google-chrome
+        run: |
+          npm run build
+          cp dist/index.html dist/Pond.html
+          node scripts/e2e/run.mjs "pond file"
+
+      - name: Save portable Pond start page
+        uses: actions/upload-artifact@v4
+        with:
+          name: pond
+          path: dist/Pond.html
+          if-no-files-found: error
+          retention-days: 14
+
+      - run: npm run build:hosted
